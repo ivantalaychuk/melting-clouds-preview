@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melting Clouds — sound &amp; music production</title>
+<meta name="description" content="Melting Clouds creates the concept of sound and music for films, television, advertising, brands and games. Explore the work as points of light on a dark sphere.">
+<meta name="theme-color" content="#030404">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="markers" class="markers"></div>
+<svg id="tether" class="tether" aria-hidden="true"><line id="tLine" x1="0" y1="0" x2="0" y2="0"/></svg>
+
+<header class="top">
+  <a class="brand" href="#" id="home" aria-label="Melting Clouds — home">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="word">MELTING CLOUDS</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <button type="button" data-panel="index" aria-expanded="false">Index</button>
+    <button type="button" data-panel="about" aria-expanded="false">About</button>
+    <button type="button" data-panel="contact" aria-expanded="false">Contact</button>
+  </nav>
+</header>
+
+<section class="intro">
+  <p class="lede">We create the concept of sound and music for films, television, advertising, brands, games.</p>
+  <p class="hint" id="hint">Drag to turn the sphere. Each light is a project.</p>
+</section>
+
+<footer class="bottom">
+  <div class="filters" id="filters" role="toolbar" aria-label="Filter projects"></div>
+  <div class="tools">
+    <button type="button" id="soundBtn" class="sound" aria-pressed="false"><i aria-hidden="true"></i><span>Sound off</span></button>
+  </div>
+</footer>
+
+<!-- hover card -->
+<article id="card" class="card" aria-live="polite">
+  <div class="card-img"><img id="cImg" alt=""></div>
+  <div class="card-body">
+    <p class="meta" id="cMeta"></p>
+    <h2 id="cTitle"></h2>
+    <p class="card-text" id="cText"></p>
+    <div class="card-actions">
+      <button type="button" class="btn" id="cOpen">Watch</button>
+      <span class="coords" id="cCoords"></span>
+    </div>
+  </div>
+</article>
+
+<!-- project view -->
+<div id="project" class="project" role="dialog" aria-modal="true" aria-labelledby="pTitle" inert>
+  <div class="p-stage">
+    <div class="p-media" id="pMedia"></div>
+    <div class="p-player" id="pPlayer"></div>
+  </div>
+  <div class="p-info">
+    <p class="meta" id="pMeta"></p>
+    <h2 id="pTitle"></h2>
+    <p class="p-about" id="pAbout"></p>
+    <p class="p-credits" id="pCredits"></p>
+    <p class="p-links" id="pLinks"></p>
+    <div class="p-nav">
+      <button type="button" id="pPrev">← Previous</button>
+      <span id="pPos"></span>
+      <button type="button" id="pNext">Next →</button>
+    </div>
+  </div>
+  <button type="button" class="close" id="pClose">Back to sphere <kbd>Esc</kbd></button>
+</div>
+
+<!-- panels -->
+<aside id="panel-index" class="panel left" aria-label="Index of projects" inert>
+  <h2 class="ph">Index</h2>
+  <p class="psub">Every project on the sphere. Hover a line to find it.</p>
+  <div id="list" class="list"></div>
+</aside>
+
+<aside id="panel-about" class="panel" aria-label="About" inert>
+  <h2 class="ph">About</h2>
+  <p class="big">Melting Clouds is a music collective and production created by Dmytro Levchenko.</p>
+  <p>Dmytro played in bands as a teenager and worked in music publishing, which led to Melting Clouds in 2009 — first as a band, now a constantly evolving musical form. Its foundation is sound design, artwork and architecture: like fire ignited for the first and last time, like clouds that melt and dissolve.</p>
+  <p>The work started with soundtracking visual works, and it still does: film, television, fashion shows, advertising, video games, theatre and art performance. Alongside, Dmytro runs projects in many styles under Melting Clouds Production.</p>
+  <h3>Associated acts</h3>
+  <ul class="people">
+    <li><b>James Kenosha</b><span>Rhodes, Sony Music</span></li>
+    <li><b>Greg Walsh</b><span>Engineer and producer for Pink Floyd, Tina Turner</span></li>
+    <li><b>Eric Wofford</b><span>Producer of a Bill Callahan album, film composer for Bradgate Films (UK)</span></li>
+  </ul>
+  <h3>What we make</h3>
+  <ul class="tags">
+    <li>Music for film &amp; TV</li><li>Sound design</li><li>Sonic branding &amp; ads</li>
+    <li>Music for games</li><li>Runway shows</li><li>Art &amp; live performance</li>
+  </ul>
+  <p class="where">Based in Austin, Texas.</p>
+</aside>
+
+<aside id="panel-contact" class="panel" aria-label="Contact" inert>
+  <h2 class="ph">Contact</h2>
+  <p class="psub">Tell us about the picture. We’ll find its sound.</p>
+  <a class="mail" href="mailto:music@meltingclouds.com">music@meltingclouds.com</a>
+  <a class="tel" href="tel:+17374207720">+1 737 420 7720</a>
+  <ul class="social">
+    <li><a href="https://soundcloud.com/melting_clouds1" target="_blank" rel="noopener">SoundCloud</a></li>
+    <li><a href="https://youtu.be/RkHDVp3ua-8" target="_blank" rel="noopener">YouTube</a></li>
+    <li><a href="https://www.linkedin.com/in/dimitri-levchenko-a23b6714a/" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
+  <p class="where">Austin, Texas</p>
+</aside>
+
+<noscript><p class="nojs">This site needs JavaScript to draw the sphere. Write to music@meltingclouds.com.</p></noscript>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
